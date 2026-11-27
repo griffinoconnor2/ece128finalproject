@@ -1,5 +1,5 @@
 module accumulator(
-
+    input [3:0] a0, a1, b0, b1
 )
 
 endmodule;
