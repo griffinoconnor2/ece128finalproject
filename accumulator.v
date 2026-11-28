@@ -1,8 +1,17 @@
 module accumulator(
-    input [3:0] a0, a1, b0, b1
-)
+    input [3:0] a0, a1, b0, b1,
+    output [7:0] p
+);
 
-endmodule;
+wire [7:0] t0, t1;
+
+multiplierCombinational mult0(a0, b0, t0);
+multiplierCombinational mult1(a1, b1, t1);
+
+assign p = t0 + t1;
+
+
+endmodule
 
 module multiplierCombinational(
     input [3:0] a, b,
