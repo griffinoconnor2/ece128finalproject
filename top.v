@@ -1,25 +1,29 @@
 module top(
     input clk, rst,
-    input [2:0] rom_adr1, rom_adr2, ram_adr,
+    input [1:0] read_sel,
+
     output [6:0] cat,
     output [3:0] an,
     output rdy
 );
     //Wires for Control unit
-    wire W_R, W, DA, SA1, SA2;
-    wire [2:0] rom_adr;
+    wire W_R, W; 
+    wire [1:0] DA, SA1, SA2, SA3, SA4;
+    wire [2:0] rom_adr, ram_adr;
 
     ControlUnit uut0(
         .clk(clk),
         .rst(rst),
-        .rom_adr1(rom_adr1),
-        .rom_adr2(rom_adr2),
+        .read_sel(read_sel),
         .W_R(W_R),
         .W(W),
         .DA(DA),
         .SA1(SA1),
         .SA2(SA2),
-        .rom_adr(rom_adr)
+        .SA3(SA3),
+        .SA4(SA4),
+        .rom_adr(rom_adr),
+        .ram_adr(ram_adr)
     );
 
     //Wires for ROM
@@ -31,7 +35,7 @@ module top(
     );
 
     //Wires for reg file
-    wire [3:0] data_out1, data_out2;
+    wire [3:0] data_out1, data_out2, data_out3, data_out4;
 
     RegFile uut2(
         .clk(clk),
@@ -40,17 +44,23 @@ module top(
         .DA(DA),
         .SA1(SA1),
         .SA2(SA2),
+        .SA3(SA3),
+        .SA4(SA4),
         .data_in(ROM_data),
         .data_out1(data_out1),
-        .data_out2(data_out2)
+        .data_out2(data_out2),
+        .data_out3(data_out3),
+        .data_out4(data_out4)
     );
 
     //Wires for multiplier
     wire [7:0] productin;
 
-    multiplierCombinational uut3(
-        .a(data_out1),
-        .b(data_out2),
+    accumulator uut3(
+        .a0(data_out1),
+        .a1(data_out2),
+        .b0(data_out3),
+        .b1(data_out4),
         .p(productin)
     );
 
